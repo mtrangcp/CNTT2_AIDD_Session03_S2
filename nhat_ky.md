@@ -2,42 +2,49 @@
 
 ## Trước khi giao
 
-- Việc dự kiến: thêm lệnh xem danh sách thành viên cho ứng dụng Todo.
-- Câu hỏi cho bạn cùng lớp đóng vai chị Linh:
-  1. Danh sách cần hiển thị trên một dòng hay mỗi tên một dòng? Dùng dấu phân cách nào?
-  2. Lấy tên từ danh sách thành viên hay từ các việc được giao? Giữ thứ tự nào?
-  3. Khi dùng `--team`, cần in riêng danh sách hay in kèm báo cáo?
-  4. Báo cáo chung và báo cáo cá nhân cần giữ nguyên những gì?
-- Câu trả lời mẫu để bạn cùng lớp xác nhận:
-  1. In tất cả tên trên một dòng, ngăn cách bằng dấu phẩy và một dấu cách.
-  2. Lấy tên từ `src/team.js` và giữ thứ tự An, Bình, Hà, Nam.
-  3. Khi chạy `--team`, chỉ in danh sách thành viên.
-  4. Giữ nguyên đầu ra của hai báo cáo, đặc biệt là nội dung và vị trí ba dòng `Tổng số việc`, `Đã xong` và `Quá hạn` trong báo cáo chung.
-- Bản lưu: đã đối chiếu `ban_luu.txt` với kết quả chạy `node src/app.js 2026-12-11` ở commit gốc `73f5642`. Nội dung khớp sau khi chuẩn hóa ký tự xuống dòng. Ba dòng bảng tính đọc là `Tổng số việc: 7`, `Đã xong: 1`, `Quá hạn: 4`.
-- Kiểm tra trước khi giao: `npm.cmd test` có 4 test qua, 0 lỗi. `node src/app.js 2026-12-11 Nam` báo 2 việc quá hạn là “Gửi báo cáo tuần” (09/12) và “Sửa lỗi đăng nhập” (10/12). `node src/app.js --team` hiện in báo cáo với `Invalid Date`.
+Ứng dụng Todo có báo cáo chung và báo cáo riêng. Mình chọn thêm một lệnh để xem nhanh danh sách thành viên. Bốn câu dưới đây là những điểm mình cần chốt trước khi giao cho Codex. Cột trả lời ghi phương án mình chọn cho bài này.
+
+| Câu hỏi dành cho vai chị Linh | Câu trả lời dùng để chốt yêu cầu |
+| --- | --- |
+| Khi xem danh sách, mỗi người một dòng hay cả nhóm trên một dòng? | In cả nhóm trên một dòng, cách nhau bằng dấu phẩy và một dấu cách. |
+| Lấy tên từ danh sách thành viên hay từ các việc đã giao? Sắp xếp thế nào? | Dùng danh sách trong `src/team.js` theo thứ tự có sẵn. |
+| Khi gõ `--team`, có cần in báo cáo tuần kèm theo không? | Chỉ in danh sách thành viên. |
+| Báo cáo cũ cần giữ những gì? | Giữ nguyên toàn bộ đầu ra của báo cáo chung và báo cáo riêng. Bảng tính đọc ba dòng ngay sau tiêu đề của báo cáo chung. |
+
+Trước khi sửa, `npm.cmd test` cho kết quả 4 test qua, 0 lỗi. `node src/app.js --team` in tiêu đề `Báo cáo tuần đến Invalid Date` vì CLI đọc đối số đầu tiên như ngày. Bản lưu có sẵn trong `ban_luu.txt` khớp toàn bộ đầu ra của `node src/app.js 2026-12-11` sau khi chuẩn hóa xuống dòng. Ba dòng ở vị trí 2–4 lần lượt là `Tổng số việc: 7`, `Đã xong: 1` và `Quá hạn: 4`. Đầu ra của báo cáo riêng cũng được ghi lại để đối chiếu sau khi sửa.
 
 ## Yêu cầu
 
-Dự thảo cho một bước, cập nhật theo câu trả lời của chị Linh trước khi gửi.
+**Mục tiêu:** Thêm lệnh `node src/app.js --team` để xem danh sách thành viên Todo.
 
-**Mục tiêu:** Thêm lệnh `node src/app.js --team` để xem danh sách thành viên.
+**Bối cảnh:** Làm việc trong `S2/todo-s2`. Danh sách có sẵn trong `src/team.js`. Trước khi sửa, CLI nhận đối số đầu tiên làm ngày và đối số thứ hai làm tên người để in báo cáo riêng.
 
-**Bối cảnh:** Todo có báo cáo chung, báo cáo cá nhân và danh sách thành viên trong `src/team.js`. CLI hiện đọc `--team` như tham số ngày.
+**Ràng buộc:** Dùng danh sách trong `src/team.js` theo thứ tự có sẵn. Giữ nguyên các tệp test cũ, dữ liệu việc và đầu ra của các lệnh báo cáo. Giữ nguyên nội dung và vị trí ba dòng bảng tính đọc. Đưa bản lưu gốc `ban_luu.txt` vào Git và kiểm tra trước khi commit.
 
-**Ràng buộc:** Giữ nguyên các tệp test cũ, dữ liệu việc và hành vi của các lệnh báo cáo hiện có. Giữ nguyên nội dung và vị trí của ba dòng bảng tính đọc. Để người giao việc tự kiểm tra trước khi commit.
+**Tiêu chí hoàn thành:** `node src/app.js --team` in đúng một dòng `An, Bình, Hà, Nam`. Cả 4 test cũ đều qua. Báo cáo chung ngày `2026-12-11` khớp `ban_luu.txt` và báo cáo riêng của Nam cùng ngày khớp đầu ra trước khi sửa.
 
-**Tiêu chí hoàn thành:** `node src/app.js --team` in đúng một dòng `An, Bình, Hà, Nam` theo thứ tự trong `src/team.js`. Bốn test gốc đều qua. Báo cáo chung ngày `2026-12-11` khớp `ban_luu.txt`; báo cáo riêng của Nam cùng ngày giữ nguyên đầu ra.
+Chia một bước gồm thêm lệnh `--team` và đưa bản lưu vào Git. Sau đó chạy test, xem diff và chạy thử lệnh mới cùng các lệnh cũ rồi mới commit.
 
 ## Bước 1
 
-Chưa giao cho Claude Code. Sẽ ghi lời báo của agent, kết quả tự kiểm và quyết định duyệt sau khi giao.
+**Agent:** Codex.
 
-| Nguồn         | Lệnh                                                                                       | Kết quả thật                | Quyết định |
-| ------------- | ------------------------------------------------------------------------------------------ | --------------------------- | ---------- |
-| Test          | `npm.cmd test`                                                                             | Chờ kiểm sau khi agent giao | Chờ duyệt  |
-| Diff          | `git status --short` và `git diff HEAD`                                                    | Chờ kiểm sau khi agent giao | Chờ duyệt  |
-| Chạy ứng dụng | `node src/app.js --team`, `node src/app.js 2026-12-11` và `node src/app.js 2026-12-11 Nam` | Chờ kiểm sau khi agent giao | Chờ duyệt  |
+**Lời báo của agent:** “`--team` đã in đúng `An, Bình, Hà, Nam`. Cả 4 test đều qua, đầu ra của 5 lệnh cũ khớp với bản trước khi sửa, và `ban_luu.txt` đã có trong commit.”
+
+| Nguồn | Lệnh | Kết quả thật | Quyết định |
+| --- | --- | --- | --- |
+| Test | `npm.cmd test` | `# tests 4`, `# pass 4`, `# fail 0`. | Đạt |
+| Diff | `git diff --cached` và `git diff --cached --check` trước khi commit | `src/app.js` xử lý riêng lệnh `--team` và lấy danh sách từ `src/team.js`. `.gitignore` thêm ngoại lệ cho `ban_luu.txt`. Bản lưu xuất hiện trong diff. `git diff --cached --check` thoát với mã 0. | Đạt |
+| Diff | `git diff --cached --quiet 73f5642 -- test src/report.js src/filters.js src/tasks.js src/team.js package.json` trước khi commit | Mã thoát 0. Các test gốc, mã tạo báo cáo, dữ liệu và cấu hình test khớp commit gốc. | Đạt |
+| Chạy ứng dụng | `node src/app.js --team` | Mã thoát 0, đầu ra chỉ có một dòng `An, Bình, Hà, Nam`. | Đạt |
+| Chạy ứng dụng | `node src/app.js 2026-12-11` | Toàn bộ báo cáo khớp `ban_luu.txt` sau khi chuẩn hóa xuống dòng. Ba dòng bảng tính vẫn ở vị trí 2–4, lần lượt là `Tổng số việc: 7`, `Đã xong: 1` và `Quá hạn: 4`. | Đạt |
+| Chạy ứng dụng | `node src/app.js 2026-12-11 Nam` | Toàn bộ đầu ra khớp bản trước khi sửa. Nam có hai việc quá hạn là `Gửi báo cáo tuần` (09/12) và `Sửa lỗi đăng nhập` (10/12). | Đạt |
+| Chạy ứng dụng | `node src/app.js`, `node src/app.js 2026-12-11 Bình`, `node src/app.js 2026-12-11 Lan` | Cả ba đầu ra khớp bản trước khi sửa, gồm báo cáo mặc định, báo cáo cho tên có dấu và thông báo khi tên không có trong nhóm. | Đạt |
+
+**Quyết định:** Duyệt bước 1 sau khi kiểm tra đủ ba nguồn. Commit `0da7492` chứa thay đổi CLI và bản lưu.
 
 ## Sau khi duyệt
 
-Chấp nhận thay đổi sau khi kiểm tra test, diff và các lệnh CLI.
+`git ls-files -- ban_luu.txt` trả về `ban_luu.txt`, xác nhận bản lưu có trong Git. Khi cần xem lại phần cài đặt và bản lưu đã duyệt, dùng `git show 0da7492`.
+
+Số lượt gửi cho agent: 1.
